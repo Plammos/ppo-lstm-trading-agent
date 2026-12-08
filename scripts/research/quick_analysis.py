@@ -1,0 +1,12 @@
+import pandas as pd
+df = pd.read_csv('models/backtest_H1_2025_trades.csv')
+print(f"Total trades: {len(df)}")
+print(f"Win rate: {(df['profit_pct'] > 0).mean()*100:.2f}%")
+print(f"Avg profit: {df['profit_pct'].mean():.4f}%")
+print(f"Max profit: {df['profit_pct'].max():.2f}%")
+print(f"Max loss: {df['profit_pct'].min():.2f}%")
+print(f"Avg win: {df[df['profit_pct'] > 0]['profit_pct'].mean():.4f}%")
+print(f"Avg loss: {df[df['profit_pct'] <= 0]['profit_pct'].mean():.4f}%")
+print(f"Median duration: {(df['exit_step'] - df['entry_step']).median()} steps")
+print("\nType counts:")
+print(df['type'].value_counts())

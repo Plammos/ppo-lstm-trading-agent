@@ -1,0 +1,8 @@
+[flake8]
+max-line-length = 100
+extend-ignore = E501,W503,E203,F541
+per-file-ignores =
+    # re-exports and package-level imports
+    __init__.py: F401,E402
+    # sys.path manipulation before imports
+    src/evaluation/backtest.py: E402
